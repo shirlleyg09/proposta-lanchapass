@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LanchaPass — Passagens Rápidas, Mar Aberto</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0a2342;
+    --deep: #061629;
+    --wave: #1a6fa3;
+    --foam: #e8f4fd;
+    --aqua: #00c6ae;
+    --gold: #f5c842;
+    --white: #ffffff;
+    --mist: #a8c8e8;
+    --text: #0d1b2e;
+    --light-text: #5a7fa0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(6, 22, 41, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.4rem;
+    letter-spacing: -0.5px;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--aqua); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--mist); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--aqua); color: var(--deep);
+    padding: 10px 22px; border-radius: 50px;
+    font-weight: 700; font-size: 0.85rem; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,198,174,0.35); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 48px 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(26,111,163,0.3) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(0,198,174,0.15) 0%, transparent 60%),
+      linear-gradient(180deg, #061629 0%, #0a2342 60%, #061629 100%);
+  }
+  .hero-waves {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200'%3E%3Cpath fill='%23061629' fill-opacity='1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,200L1392,200C1344,200,1248,200,1152,200C1056,200,960,200,864,200C768,200,672,200,576,200C480,200,384,200,288,200C192,200,96,200,48,200L0,200Z'%3E%3C/path%3E%3C/svg%3E") no-repeat bottom;
+    background-size: cover;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 620px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,198,174,0.12); border: 1px solid rgba(0,198,174,0.3);
+    color: var(--aqua); font-size: 0.8rem; font-weight: 600;
+    padding: 6px 16px; border-radius: 50px; margin-bottom: 28px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -1.5px; margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: normal; color: var(--aqua); }
+  .hero p {
+    font-size: 1.15rem; color: var(--mist);
+    line-height: 1.7; margin-bottom: 36px; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+  .btn-primary {
+    background: var(--aqua); color: var(--deep);
+    padding: 16px 32px; border-radius: 50px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 0 40px rgba(0,198,174,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,198,174,0.45); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.08); color: var(--white);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 16px 32px; border-radius: 50px;
+    font-weight: 600; font-size: 1rem; text-decoration: none;
+    transition: background .2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.13); }
+  .hero-badges { display: flex; gap: 24px; flex-wrap: wrap; }
+  .hero-badge-item { display: flex; align-items: center; gap: 8px; color: var(--mist); font-size: 0.85rem; }
+  .hero-badge-item .dot { width: 6px; height: 6px; background: var(--aqua); border-radius: 50%; }
+  .hero-image {
+    position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+    width: 55%; max-width: 700px; z-index: 1;
+    opacity: 0.6;
+  }
+  .hero-image img { width: 100%; border-radius: 20px; }
+  /* Lancha illustration via CSS */
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    z-index: 1; width: 480px; height: 320px;
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 100px 48px; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--aqua);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; letter-spacing: -1px;
+    line-height: 1.15; margin-bottom: 16px;
+  }
+  .section-sub { color: var(--mist); font-size: 1.05rem; line-height: 1.7; max-width: 560px; }
+
+  /* ROTAS */
+  #rotas { background: var(--deep); }
+  .rotas-header { text-align: center; margin-bottom: 60px; }
+  .rotas-header .section-sub { margin: 0 auto; }
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px; max-width: 1200px; margin: 0 auto;
+  }
+  .rota-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; overflow: hidden;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    cursor: pointer;
+  }
+  .rota-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0,198,174,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .rota-thumb {
+    height: 180px; position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #0a3a6e, #1a6fa3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .rota-thumb-emoji { font-size: 4rem; opacity: 0.4; }
+  .rota-thumb-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(6,22,41,0.8));
+  }
+  .rota-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--aqua); color: var(--deep);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 50px;
+  }
+  .rota-body { padding: 24px; }
+  .rota-route {
+    font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .rota-arrow { color: var(--aqua); }
+  .rota-meta { display: flex; gap: 16px; margin-bottom: 16px; }
+  .rota-meta-item { font-size: 0.8rem; color: var(--mist); }
+  .rota-meta-item strong { color: var(--white); display: block; margin-top: 2px; }
+  .rota-horarios { margin-bottom: 20px; }
+  .rota-horarios-label { font-size: 0.75rem; color: var(--mist); margin-bottom: 8px; font-weight: 500; }
+  .horarios-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .horario-chip {
+    background: rgba(0,198,174,0.1); border: 1px solid rgba(0,198,174,0.2);
+    color: var(--aqua); font-size: 0.75rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 6px; cursor: pointer;
+    transition: background .2s, border-color .2s;
+  }
+  .horario-chip:hover, .horario-chip.active {
+    background: rgba(0,198,174,0.25); border-color: var(--aqua);
+  }
+  .rota-footer { display: flex; align-items: center; justify-content: space-between; }
+  .rota-price { font-family: 'Syne', sans-serif; }
+  .rota-price .from { font-size: 0.7rem; color: var(--mist); }
+  .rota-price .value { font-size: 1.6rem; font-weight: 800; color: var(--gold); }
+  .rota-price .per { font-size: 0.75rem; color: var(--mist); }
+  .btn-select {
+    background: var(--aqua); color: var(--deep);
+    border: none; padding: 12px 20px; border-radius: 50px;
+    font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-select:hover { transform: scale(1.04); box-shadow: 0 8px 24px rgba(0,198,174,0.35); }
+
+  /* CHECKOUT MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: linear-gradient(145deg, #0d2a4a, #071c35);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px; padding: 40px; width: 100%; max-width: 480px;
+    transform: translateY(30px); transition: transform .3s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
+  .modal-title { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; }
+  .modal-close { background: none; border: none; color: var(--mist); font-size: 1.5rem; cursor: pointer; }
+  .modal-route-display {
+    background: rgba(0,198,174,0.08); border: 1px solid rgba(0,198,174,0.2);
+    border-radius: 12px; padding: 16px; margin-bottom: 24px;
+    font-size: 1.05rem; font-weight: 600; text-align: center;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-label { font-size: 0.8rem; font-weight: 600; color: var(--mist); margin-bottom: 8px; display: block; letter-spacing: 0.5px; text-transform: uppercase; }
+  .form-input, .form-select {
+    width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); padding: 13px 16px; border-radius: 10px;
+    font-size: 0.95rem; font-family: 'DM Sans', sans-serif;
+    transition: border-color .2s;
+  }
+  .form-input:focus, .form-select:focus {
+    outline: none; border-color: var(--aqua);
+    box-shadow: 0 0 0 3px rgba(0,198,174,0.15);
+  }
+  .form-select option { background: #0d2a4a; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .modal-summary {
+    background: rgba(0,0,0,0.2); border-radius: 12px; padding: 16px;
+    margin: 24px 0;
+  }
+  .summary-row { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 6px 0; }
+  .summary-row.total { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 8px; padding-top: 14px; font-weight: 700; font-size: 1.05rem; }
+  .summary-row.total .val { color: var(--gold); font-family: 'Syne', sans-serif; font-size: 1.3rem; }
+  .btn-whatsapp {
+    width: 100%; background: #25D366; color: #fff;
+    border: none; padding: 16px; border-radius: 50px;
+    font-weight: 700; font-size: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: transform .2s, box-shadow .2s;
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+  }
+  .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(37,211,102,0.45); }
+
+  /* CREDIBILIDADE */
+  #credibilidade { background: rgba(255,255,255,0.02); }
+  .cred-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px; max-width: 1000px; margin: 60px auto 0;
+  }
+  .cred-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px; padding: 28px 24px; text-align: center;
+    transition: border-color .2s;
+  }
+  .cred-card:hover { border-color: rgba(0,198,174,0.3); }
+  .cred-icon { font-size: 2rem; margin-bottom: 12px; }
+  .cred-title { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 8px; }
+  .cred-text { font-size: 0.88rem; color: var(--mist); line-height: 1.6; }
+
+  /* PLANOS */
+  #planos { background: var(--deep); }
+  .planos-header { text-align: center; margin-bottom: 60px; }
+  .planos-header .section-sub { margin: 0 auto; }
+  .planos-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; max-width: 1000px; margin: 0 auto;
+    align-items: start;
+  }
+  .plano-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 32px; position: relative;
+    transition: transform .3s, border-color .3s;
+  }
+  .plano-card:hover { transform: translateY(-4px); }
+  .plano-card.destaque {
+    background: linear-gradient(145deg, rgba(26,111,163,0.2), rgba(0,198,174,0.08));
+    border-color: rgba(0,198,174,0.4);
+  }
+  .plano-destaque-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--aqua); color: var(--deep);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 16px; border-radius: 50px;
+  }
+  .plano-icon { font-size: 1.8rem; margin-bottom: 16px; }
+  .plano-name { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+  .plano-tag { font-size: 0.8rem; color: var(--mist); margin-bottom: 24px; }
+  .plano-preco { margin-bottom: 24px; }
+  .plano-setup { font-size: 0.85rem; color: var(--mist); margin-bottom: 4px; }
+  .plano-setup strong { color: var(--white); font-weight: 600; }
+  .plano-mensal { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--gold); }
+  .plano-mensal span { font-size: 0.9rem; color: var(--mist); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .plano-features { list-style: none; margin-bottom: 28px; }
+  .plano-features li {
+    padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.88rem; color: var(--mist); display: flex; gap: 10px; align-items: flex-start;
+  }
+  .plano-features li .check { color: var(--aqua); flex-shrink: 0; margin-top: 1px; }
+  .btn-plano {
+    width: 100%; padding: 13px; border-radius: 50px; border: none; cursor: pointer;
+    font-weight: 700; font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
+    text-decoration: none; display: block; text-align: center;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-plano-primary { background: var(--aqua); color: var(--deep); }
+  .btn-plano-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,198,174,0.35); }
+  .btn-plano-secondary { background: rgba(255,255,255,0.07); color: var(--white); border: 1px solid rgba(255,255,255,0.15); }
+  .btn-plano-secondary:hover { background: rgba(255,255,255,0.12); }
+
+  /* DOMINIO */
+  .dominio-strip {
+    background: rgba(0,198,174,0.08); border-top: 1px solid rgba(0,198,174,0.15); border-bottom: 1px solid rgba(0,198,174,0.15);
+    padding: 40px 48px; text-align: center;
+  }
+  .dominio-strip h3 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
+  .dominio-strip p { color: var(--mist); font-size: 0.95rem; }
+  .dominio-strip strong { color: var(--aqua); }
+
+  /* PAGAMENTO */
+  #pagamento { padding: 80px 48px; }
+  .pagamento-box {
+    max-width: 700px; margin: 0 auto; text-align: center;
+  }
+  .pagamento-steps { display: flex; gap: 24px; justify-content: center; margin: 40px 0; flex-wrap: wrap; }
+  .step { flex: 1; min-width: 180px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
+  .step-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--aqua); margin-bottom: 8px; }
+  .step-label { font-size: 0.9rem; color: var(--mist); }
+  .step-val { font-weight: 700; color: var(--white); margin-top: 4px; }
+  .pagamento-formas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+  .forma-chip { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 8px 18px; font-size: 0.85rem; color: var(--mist); }
+
+  /* CTA FINAL */
+  .cta-final {
+    background: linear-gradient(135deg, #0a2342 0%, #0d3460 50%, #0a2342 100%);
+    padding: 100px 48px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-final::before {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,198,174,0.12) 0%, transparent 70%);
+  }
+  .cta-final h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; margin-bottom: 16px; position: relative; }
+  .cta-final p { color: var(--mist); font-size: 1.1rem; margin-bottom: 36px; position: relative; }
+  .btn-wpp-final {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #25D366; color: white; padding: 18px 40px;
+    border-radius: 50px; font-weight: 700; font-size: 1.05rem;
+    text-decoration: none; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 0 50px rgba(37,211,102,0.3); position: relative;
+  }
+  .btn-wpp-final:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(37,211,102,0.45); }
+
+  /* FOOTER */
+  footer {
+    background: #040f1e; padding: 40px 48px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; }
+  .footer-logo span { color: var(--aqua); }
+  .footer-text { color: var(--mist); font-size: 0.8rem; }
+  .footer-sig { color: var(--mist); font-size: 0.75rem; }
+  .footer-sig a { color: var(--aqua); text-decoration: none; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+  @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 40px rgba(0,198,174,0.3); } 50% { box-shadow: 0 0 70px rgba(0,198,174,0.5); } }
+
+  .hero-content > * { animation: fadeUp .7s ease both; }
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(5) { animation-delay: 0.5s; }
+  .btn-primary { animation: pulse-glow 3s ease infinite; }
+
+  .hero-lancha-wrap {
+    position: absolute; right: 4%; top: 50%; transform: translateY(-50%);
+    z-index: 2; animation: float 5s ease-in-out infinite;
+    width: 45%; max-width: 580px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .hero { padding: 100px 20px 60px; min-height: auto; }
+    .hero-lancha-wrap { display: none; }
+    .hero h1 { font-size: 2.2rem; }
+    footer { padding: 30px 20px; flex-direction: column; text-align: center; }
+    .dominio-strip { padding: 40px 20px; }
+    .cta-final { padding: 70px 20px; }
+    #pagamento { padding: 70px 20px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Lancha<span>Pass</span></div>
+  <ul class="nav-links">
+    <li><a href="#rotas">Rotas</a></li>
+    <li><a href="#credibilidade">Sobre</a></li>
+    <li><a href="#planos">Planos</a></li>
+  </ul>
+  <a href="#rotas" class="nav-cta">Ver horários →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-waves"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🚤 Reserva rápida e segura</div>
+    <h1>Compre sua passagem de lancha de forma <em>rápida e segura.</em></h1>
+    <p>Escolha seu destino, horário e finalize sua reserva direto pelo WhatsApp. Sem burocracia, sem complicação.</p>
+    <div class="hero-btns">
+      <a href="#rotas" class="btn-primary">👉 Ver horários disponíveis</a>
+      <a href="#credibilidade" class="btn-secondary">Saiba mais</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge-item"><div class="dot"></div> Reserva rápida</div>
+      <div class="hero-badge-item"><div class="dot"></div> Atendimento imediato</div>
+      <div class="hero-badge-item"><div class="dot"></div> Sem burocracia</div>
+    </div>
+  </div>
+
+  <!-- Lancha SVG illustration -->
+  <div class="hero-lancha-wrap">
+    <svg viewBox="0 0 580 320" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;filter:drop-shadow(0 20px 60px rgba(0,198,174,0.2))">
+      <!-- Water -->
+      <ellipse cx="290" cy="280" rx="280" ry="30" fill="url(#waterGrad)" opacity="0.4"/>
+      <!-- Hull -->
+      <path d="M60 200 L100 240 L480 240 L520 200 Z" fill="url(#hullGrad)"/>
+      <!-- Main body -->
+      <path d="M80 200 L120 160 L420 155 L500 200 Z" fill="url(#bodyGrad)"/>
+      <!-- Cabin -->
+      <rect x="180" y="105" width="200" height="58" rx="8" fill="url(#cabinGrad)"/>
+      <!-- Windshield -->
+      <path d="M185 108 L215 108 L210 160 L185 160 Z" fill="rgba(0,198,174,0.15)" stroke="rgba(0,198,174,0.3)" stroke-width="1"/>
+      <path d="M215 108 L365 108 L360 160 L210 160 Z" fill="rgba(100,200,255,0.08)" stroke="rgba(100,200,255,0.2)" stroke-width="1"/>
+      <!-- Lights -->
+      <circle cx="505" cy="195" r="6" fill="#f5c842" opacity="0.9"/>
+      <circle cx="75" cy="195" r="5" fill="#ff6b6b" opacity="0.7"/>
+      <!-- Mast -->
+      <line x1="290" y1="60" x2="290" y2="110" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+      <line x1="290" y1="60" x2="340" y2="85" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+      <!-- Flag -->
+      <path d="M290 60 L320 68 L290 78 Z" fill="var(--aqua)" opacity="0.8"/>
+      <!-- Wake -->
+      <path d="M500 238 Q540 230 560 240 Q540 248 500 244 Z" fill="white" opacity="0.15"/>
+      <path d="M510 248 Q555 238 575 250 Q555 260 510 256 Z" fill="white" opacity="0.08"/>
+      <!-- Portholes -->
+      <circle cx="230" cy="180" r="8" fill="rgba(0,198,174,0.1)" stroke="rgba(0,198,174,0.4)" stroke-width="1.5"/>
+      <circle cx="260" cy="180" r="8" fill="rgba(0,198,174,0.1)" stroke="rgba(0,198,174,0.4)" stroke-width="1.5"/>
+      <circle cx="320" cy="180" r="8" fill="rgba(0,198,174,0.1)" stroke="rgba(0,198,174,0.4)" stroke-width="1.5"/>
+      <circle cx="350" cy="180" r="8" fill="rgba(0,198,174,0.1)" stroke="rgba(0,198,174,0.4)" stroke-width="1.5"/>
+      <defs>
+        <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#00c6ae"/><stop offset="100%" stop-color="#0a2342"/>
+        </linearGradient>
+        <linearGradient id="hullGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1a3a5c"/><stop offset="100%" stop-color="#0d2442"/>
+        </linearGradient>
+        <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2a6496"/><stop offset="100%" stop-color="#1a4a72"/>
+        </linearGradient>
+        <linearGradient id="cabinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e8f4fd"/><stop offset="100%" stop-color="#c5dff4"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+</section>
+
+<!-- ROTAS -->
+<section id="rotas">
+  <div class="rotas-header">
+    <div class="section-label">🗺️ Destinos</div>
+    <h2 class="section-title">Escolha sua rota</h2>
+    <p class="section-sub">Passagens disponíveis para os principais destinos. Selecione, reserve e embarque.</p>
+  </div>
+  <div class="cards-grid">
+    <!-- Card 1 -->
+    <div class="rota-card" onclick="openModal('Angra dos Reis → Ilha Grande', 65, ['07:00','09:30','13:00','16:00'])">
+      <div class="rota-thumb">
+        <span class="rota-thumb-emoji">🏝️</span>
+        <div class="rota-thumb-overlay"></div>
+        <span class="rota-badge">Popular</span>
+      </div>
+      <div class="rota-body">
+        <div class="rota-route">Angra dos Reis <span class="rota-arrow">→</span> Ilha Grande</div>
+        <div class="rota-meta">
+          <div class="rota-meta-item">Duração<strong>~40 min</strong></div>
+          <div class="rota-meta-item">Tipo<strong>Lancha Rápida</strong></div>
+        </div>
+        <div class="rota-horarios">
+          <div class="rota-horarios-label">Próximos horários:</div>
+          <div class="horarios-chips">
+            <span class="horario-chip">07:00</span>
+            <span class="horario-chip">09:30</span>
+            <span class="horario-chip">13:00</span>
+            <span class="horario-chip">16:00</span>
+          </div>
+        </div>
+        <div class="rota-footer">
+          <div class="rota-price">
+            <div class="from">A partir de</div>
+            <div class="value">R$ 65</div>
+            <div class="per">por pessoa</div>
+          </div>
+          <button class="btn-select">Selecionar →</button>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="rota-card" onclick="openModal('Paraty → Ilha Grande', 75, ['08:00','10:30','14:00'])">
+      <div class="rota-thumb" style="background: linear-gradient(135deg, #145a32, #1e8449);">
+        <span class="rota-thumb-emoji">⛵</span>
+        <div class="rota-thumb-overlay"></div>
+      </div>
+      <div class="rota-body">
+        <div class="rota-route">Paraty <span class="rota-arrow">→</span> Ilha Grande</div>
+        <div class="rota-meta">
+          <div class="rota-meta-item">Duração<strong>~1h</strong></div>
+          <div class="rota-meta-item">Tipo<strong>Lancha Executiva</strong></div>
+        </div>
+        <div class="rota-horarios">
+          <div class="rota-horarios-label">Próximos horários:</div>
+          <div class="horarios-chips">
+            <span class="horario-chip">08:00</span>
+            <span class="horario-chip">10:30</span>
+            <span class="horario-chip">14:00</span>
+          </div>
+        </div>
+        <div class="rota-footer">
+          <div class="rota-price">
+            <div class="from">A partir de</div>
+            <div class="value">R$ 75</div>
+            <div class="per">por pessoa</div>
+          </div>
+          <button class="btn-select">Selecionar →</button>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="rota-card" onclick="openModal('Ilha Grande → Angra dos Reis', 65, ['06:30','11:00','15:30','18:00'])">
+      <div class="rota-thumb" style="background: linear-gradient(135deg, #0a3d62, #60a3bc);">
+        <span class="rota-thumb-emoji">🌊</span>
+        <div class="rota-thumb-overlay"></div>
+      </div>
+      <div class="rota-body">
+        <div class="rota-route">Ilha Grande <span class="rota-arrow">→</span> Angra dos Reis</div>
+        <div class="rota-meta">
+          <div class="rota-meta-item">Duração<strong>~40 min</strong></div>
+          <div class="rota-meta-item">Tipo<strong>Lancha Rápida</strong></div>
+        </div>
+        <div class="rota-horarios">
+          <div class="rota-horarios-label">Próximos horários:</div>
+          <div class="horarios-chips">
+            <span class="horario-chip">06:30</span>
+            <span class="horario-chip">11:00</span>
+            <span class="horario-chip">15:30</span>
+            <span class="horario-chip">18:00</span>
+          </div>
+        </div>
+        <div class="rota-footer">
+          <div class="rota-price">
+            <div class="from">A partir de</div>
+            <div class="value">R$ 65</div>
+            <div class="per">por pessoa</div>
+          </div>
+          <button class="btn-select">Selecionar →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL CHECKOUT -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Reservar Passagem</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-route-display" id="modalRouteDisplay">Rota selecionada</div>
+    <div class="form-group">
+      <label class="form-label">Data da viagem</label>
+      <input type="date" class="form-input" id="modalData">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Horário</label>
+        <select class="form-select" id="modalHorario"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Passageiros</label>
+        <select class="form-select" id="modalPassageiros">
+          <option value="1">1 pessoa</option>
+          <option value="2">2 pessoas</option>
+          <option value="3">3 pessoas</option>
+          <option value="4">4 pessoas</option>
+          <option value="5">5 pessoas</option>
+          <option value="6">6+ pessoas</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-summary">
+      <div class="summary-row"><span>Rota</span><span id="sumRota">—</span></div>
+      <div class="summary-row"><span>Data</span><span id="sumData">—</span></div>
+      <div class="summary-row"><span>Horário</span><span id="sumHorario">—</span></div>
+      <div class="summary-row"><span>Passageiros</span><span id="sumPax">1 pessoa</span></div>
+      <div class="summary-row total"><span>Total</span><span class="val" id="sumTotal">R$ 65,00</span></div>
+    </div>
+    <button class="btn-whatsapp" onclick="reservarWhatsApp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 0C5.372 0 0 5.373 0 12c0 2.118.554 4.107 1.523 5.832L.057 23.998l6.304-1.654A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zm.001 22c-1.864 0-3.601-.502-5.098-1.375l-.366-.217-3.74.981.998-3.652-.239-.375A9.955 9.955 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      👉 Reservar via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- CREDIBILIDADE -->
+<section id="credibilidade">
+  <div style="max-width:1000px;margin:0 auto;text-align:center">
+    <div class="section-label">✅ Confiança</div>
+    <h2 class="section-title">Viaje com segurança e tranquilidade</h2>
+    <p class="section-sub" style="margin:0 auto">Embarcações regularizadas, atendimento humano e compromisso com cada passageiro.</p>
+  </div>
+  <div class="cred-grid">
+    <div class="cred-card">
+      <div class="cred-icon">⚓</div>
+      <div class="cred-title">Frota Regularizada</div>
+      <div class="cred-text">Todas as embarcações com documentação e autorização em dia, seguindo as normas da Marinha do Brasil.</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">🛡️</div>
+      <div class="cred-title">Segurança em Primeiro Lugar</div>
+      <div class="cred-text">Coletes salva-vidas, equipamentos de emergência e tripulação treinada para garantir sua tranquilidade.</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">💬</div>
+      <div class="cred-title">Atendimento Humanizado</div>
+      <div class="cred-text">Fale diretamente com nossa equipe pelo WhatsApp. Resposta rápida e suporte real em cada etapa da sua viagem.</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-icon">📍</div>
+      <div class="cred-title">Pontualidade Garantida</div>
+      <div class="cred-text">Horários respeitados e comunicação proativa em caso de qualquer alteração. Sua viagem começa no horário.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos">
+  <div class="planos-header">
+    <div class="section-label">💼 Para empresas do setor náutico</div>
+    <h2 class="section-title">Tenha seu próprio sistema de vendas</h2>
+    <p class="section-sub" style="margin:0 auto">Escolha o plano ideal para digitalizar suas vendas e vender passagens online com profissionalismo.</p>
+  </div>
+  <div class="planos-grid">
+    <!-- Parceria Total -->
+    <div class="plano-card destaque">
+      <span class="plano-destaque-badge">⭐ Mais escolhido</span>
+      <div class="plano-icon">🤝</div>
+      <div class="plano-name">Parceria Total</div>
+      <div class="plano-tag">💡 Para quem quer zero preocupação</div>
+      <div class="plano-preco">
+        <div class="plano-setup">Setup: <strong>R$ 400,00</strong></div>
+        <div class="plano-mensal">R$ 70<span>/mês</span></div>
+      </div>
+      <ul class="plano-features">
+        <li><span class="check">✔</span> Manutenção ilimitada</li>
+        <li><span class="check">✔</span> Suporte prioritário</li>
+        <li><span class="check">✔</span> Hospedagem inclusa</li>
+        <li><span class="check">✔</span> Alterações via WhatsApp</li>
+      </ul>
+      <a href="https://wa.me/5500000000000?text=Olá, tenho interesse no plano Parceria Total!" class="btn-plano btn-plano-primary">Começar agora →</a>
+    </div>
+    <!-- Painel Web -->
+    <div class="plano-card">
+      <div class="plano-icon">⚙️</div>
+      <div class="plano-name">Painel Web</div>
+      <div class="plano-tag">💡 Para quem quer controle total</div>
+      <div class="plano-preco">
+        <div class="plano-setup">Setup: <strong>R$ 750,00</strong></div>
+        <div class="plano-mensal">R$ 21<span>/mês</span></div>
+      </div>
+      <ul class="plano-features">
+        <li><span class="check">✔</span> Painel administrativo completo</li>
+        <li><span class="check">✔</span> Login e senha exclusivos</li>
+        <li><span class="check">✔</span> Edição de textos, preços e horários</li>
+        <li><span class="check">✔</span> Treinamento de 15 minutos</li>
+        <li><span class="check">✔</span> Alterações sob demanda: R$ 80/h</li>
+      </ul>
+      <a href="https://wa.me/5500000000000?text=Olá, tenho interesse no plano Painel Web!" class="btn-plano btn-plano-secondary">Saiba mais →</a>
+    </div>
+    <!-- Básico -->
+    <div class="plano-card">
+      <div class="plano-icon">🚀</div>
+      <div class="plano-name">Básico Profissional</div>
+      <div class="plano-tag">💡 Para quem quer algo simples e funcional</div>
+      <div class="plano-preco">
+        <div class="plano-setup">Setup: <strong>R$ 450,00</strong></div>
+        <div class="plano-mensal">R$ 21<span>/mês</span></div>
+      </div>
+      <ul class="plano-features">
+        <li><span class="check">✔</span> Sistema entregue 100% configurado</li>
+        <li><span class="check">✔</span> Integração WhatsApp inclusa</li>
+        <li><span class="check">✔</span> Pronto para vender no dia da entrega</li>
+        <li><span class="check">✔</span> Alterações sob demanda: R$ 80/h</li>
+      </ul>
+      <a href="https://wa.me/5500000000000?text=Olá, tenho interesse no plano Básico Profissional!" class="btn-plano btn-plano-secondary">Saiba mais →</a>
+    </div>
+  </div>
+</section>
+
+<!-- DOMÍNIO -->
+<div class="dominio-strip">
+  <h3>🌐 Registro de Domínio .com.br</h3>
+  <p>Registro no nome do cliente (CPF/CNPJ) · Apenas <strong>R$ 40,00/ano</strong> · Configuração técnica inclusa</p>
+</div>
+
+<!-- PAGAMENTO -->
+<section id="pagamento">
+  <div class="pagamento-box">
+    <div class="section-label" style="text-align:center">📄 Contrato e Pagamento</div>
+    <h2 class="section-title" style="text-align:center">Transparência em todo o processo</h2>
+    <p style="text-align:center;color:var(--mist);margin-top:10px">Contrato formal de desenvolvimento com garantia técnica. O sistema é 100% seu.</p>
+    <div class="pagamento-steps">
+      <div class="step">
+        <div class="step-num">50%</div>
+        <div class="step-label">Na entrada</div>
+        <div class="step-val">Para iniciar o projeto</div>
+      </div>
+      <div class="step">
+        <div class="step-num">50%</div>
+        <div class="step-label">Na entrega</div>
+        <div class="step-val">Sistema funcionando</div>
+      </div>
+    </div>
+    <p style="color:var(--mist);font-size:0.9rem;margin-bottom:16px">Formas de pagamento aceitas:</p>
+    <div class="pagamento-formas">
+      <span class="forma-chip">⚡ PIX</span>
+      <span class="forma-chip">💳 Cartão</span>
+      <span class="forma-chip">🏦 Boleto</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-final">
+  <h2>Seu sistema pronto para vender em poucos dias.</h2>
+  <p>Venda passagens online, atenda pelo WhatsApp e cresça no mercado náutico.</p>
+  <a href="https://wa.me/5500000000000?text=Olá! Quero saber mais sobre o sistema de venda de passagens." class="btn-wpp-final">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 0C5.372 0 0 5.373 0 12c0 2.118.554 4.107 1.523 5.832L.057 23.998l6.304-1.654A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zm.001 22c-1.864 0-3.601-.502-5.098-1.375l-.366-.217-3.74.981.998-3.652-.239-.375A9.955 9.955 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    👉 Falar no WhatsApp agora
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Lancha<span>Pass</span></div>
+  <div class="footer-text">© 2025 · Sistema de Venda de Passagens Náuticas</div>
+  <div class="footer-sig">Desenvolvido por <a href="#">Carvalhaes Design</a></div>
+</footer>
+
+<script>
+  let currentRoute = '';
+  let currentPrice = 0;
+  let currentHorarios = [];
+
+  function openModal(rota, preco, horarios) {
+    currentRoute = rota;
+    currentPrice = preco;
+    currentHorarios = horarios;
+
+    document.getElementById('modalRouteDisplay').textContent = '🚤 ' + rota;
+    document.getElementById('sumRota').textContent = rota;
+
+    const sel = document.getElementById('modalHorario');
+    sel.innerHTML = horarios.map(h => `<option value="${h}">${h}</option>`).join('');
+
+    // Set min date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('modalData').min = today;
+    document.getElementById('modalData').value = today;
+
+    updateSummary();
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function updateSummary() {
+    const data = document.getElementById('modalData').value;
+    const horario = document.getElementById('modalHorario').value;
+    const pax = parseInt(document.getElementById('modalPassageiros').value) || 1;
+
+    if (data) {
+      const [y,m,d] = data.split('-');
+      document.getElementById('sumData').textContent = `${d}/${m}/${y}`;
+    }
+    document.getElementById('sumHorario').textContent = horario || '—';
+    document.getElementById('sumPax').textContent = pax === 1 ? '1 pessoa' : pax + ' pessoas';
+
+    const total = currentPrice * pax;
+    document.getElementById('sumTotal').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+  }
+
+  ['modalData', 'modalHorario', 'modalPassageiros'].forEach(id => {
+    document.getElementById(id).addEventListener('change', updateSummary);
+  });
+
+  function reservarWhatsApp() {
+    const data = document.getElementById('modalData').value;
+    const horario = document.getElementById('modalHorario').value;
+    const pax = document.getElementById('modalPassageiros').value;
+    const total = (currentPrice * parseInt(pax)).toFixed(2).replace('.', ',');
+
+    let dataFormatada = '—';
+    if (data) {
+      const [y,m,d] = data.split('-');
+      dataFormatada = `${d}/${m}/${y}`;
+    }
+
+    const msg = encodeURIComponent(
+`Olá, gostaria de reservar uma passagem de lancha.
+
+Rota: ${currentRoute}
+Data: ${dataFormatada}
+Horário: ${horario}
+Quantidade: ${pax} pessoa(s)
+Valor total: R$ ${total}
+
+Aguardo confirmação.`
+    );
+
+    // Substitua pelo número real
+    window.open(`https://wa.me/5500000000000?text=${msg}`, '_blank');
+  }
+
+  // Close modal on overlay click
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 50
+      ? 'rgba(6,22,41,0.97)'
+      : 'rgba(6,22,41,0.85)';
+  });
+</script>
+</body>
+</html>
